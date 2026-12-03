@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Celebrate Owulo | AI Engineering Student</title>
+<style>
+:root{--bg:#fbfaf7;--card:#fff;--text:#1b1f24;--muted:#5a626c;--accent:#0f766e;--line:#e4e1da;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101418;--card:#181d23;--text:#eef1f4;--muted:#9aa4af;--accent:#5eead4;--line:#2a313a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101418;--card:#181d23;--text:#eef1f4;--muted:#9aa4af;--accent:#5eead4;--line:#2a313a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Georgia,"Times New Roman",serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 56px}
+h1{font:700 2.2rem/1.15 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0 0 6px}
+h2{font:700 .8rem/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:44px 0 16px}
+.tag{font:1.05rem system-ui,sans-serif;color:var(--muted);margin:0 0 18px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{font:600 .95rem system-ui,sans-serif;padding:10px 18px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);text-decoration:none}
+.btn.p{background:var(--accent);color:var(--bg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.card h3{font:700 1.15rem system-ui,sans-serif;margin:0 0 4px}
+.st{font:600 .75rem system-ui,sans-serif;color:var(--accent);margin-bottom:10px}
+.card p{margin:0 0 10px}
+.card ul{margin:0 0 12px;padding-left:20px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:.85rem system-ui,sans-serif;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px}
+.card a{color:var(--accent);font:600 .9rem system-ui,sans-serif}
+.shot{width:100%;display:block;border-radius:10px;border:1px solid var(--line);margin:4px 0 12px}
+.me{width:104px;height:104px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);display:block;margin-bottom:16px}
+footer{margin-top:48px;color:var(--muted);font:.85rem system-ui,sans-serif}
+</style>
+</head>
+<body>
+<main>
+<img class="me" src="images/profile.jpg" alt="Photo of Celebrate Owulo" onerror="this.remove()">
+<h1>Celebrate Owulo</h1>
+<p class="tag">AI Engineering Student · Python and Go · Nigeria</p>
+<p>I’m learning to build AI systems the right way: small, tested pieces that grow into real products. I write the code, make the design decisions, and explain why. I’m currently building a tool that answers questions about a codebase with exact file and line citations.</p>
+<div class="btns">
+<a class="btn p" href="#projects">See my projects</a>
+<a class="btn" href="https://github.com/celebrate22">GitHub</a>
+</div>
+
+<h2 id="projects">Projects</h2>
+
+<div class="card">
+<h3>Ask Your Repo</h3>
+<div class="st">IN PROGRESS · Python, pytest, BM25</div>
+<p>A service that answers questions about a codebase and cites the exact files and lines.</p>
+<img class="shot" src="images/ask-your-repo.png" alt="Ask Your Repo returning an answer with file and line citations" onerror="this.remove()">
+<ul>
+<li>AST-based function extractor with names, qualified names, and line ranges</li>
+<li>Repo walker that skips junk folders and records unreadable files instead of crashing</li>
+<li>Chunker for functions and module-level code, plus BM25 keyword search with a metadata boost</li>
+<li>Every component covered by pytest tests</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>CampusFlow</h3>
+<div class="st">Python, unit tests</div>
+<p>An IT helpdesk ticket system with separate modules for tickets, storage, workflow, and reports.</p>
+<img class="shot" src="images/campusflow.png" alt="CampusFlow ticket report output" onerror="this.remove()">
+<ul>
+<li>Validated input: fixed categories, non-empty titles, positive user counts</li>
+<li>Ticket IDs like T001, status tracking, assign and change-status workflow</li>
+<li>Follow-up notes, multi-filter search, extended reports, validated JSON loading</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>ai-lab-starter</h3>
+<div class="st">COMPLETED · Python, Docker, Make</div>
+<p>A reproducible AI lab template with environment checks, benchmarking, config, and logging, structured for tests and notebooks.</p>
+<img class="shot" src="images/ai-lab-starter.png" alt="ai-lab-starter project running" onerror="this.remove()">
+</div>
+
+<h2>Skills</h2>
+<div class="chips">
+<span class="chip">Python</span><span class="chip">Go</span><span class="chip">pytest</span><span class="chip">Git and GitHub</span><span class="chip">Docker (learning)</span><span class="chip">REST APIs (learning)</span><span class="chip">Databases (learning)</span><span class="chip">System design (learning)</span>
+</div>
+
+<h2>Currently learning</h2>
+<p>FastAPI and REST APIs, databases, embeddings for retrieval, and system design, with the goal of shipping a deployed AI project with real users.</p>
+
+<h2>Contact</h2>
+<p>Find my code on <a href="https://github.com/celebrate22" style="color:var(--accent)">GitHub</a>. I’m open to internship opportunities in AI engineering and backend development.</p>
+
+<footer>© Celebrate Owulo</footer>
+</main>
+</body>
+</html>
