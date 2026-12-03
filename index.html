@@ -1,699 +1,420 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1220">
-  <meta name="description" content="Celebrate Owulo — AI Engineering student building practical AI and backend software with Python and Go.">
-
-  <title>Celebrate Owulo — AI Engineering</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Celebrate Owulo — AI Engineering student, Python developer and builder of practical software projects.">
+  <title>Celebrate Owulo | AI Engineer & Developer</title>
 
   <style>
     :root {
-      --bg: #0b1220;
-      --surface: #111c2e;
-      --text: #edf4f7;
-      --muted: #a5b4c5;
-      --line: rgba(189,211,226,.14);
+      --bg: #080d18;
+      --surface: #111a2b;
+      --text: #f4f7ff;
+      --muted: #a8b3c7;
       --accent: #5eead4;
-      --accent-2: #8b9cff;
-      color-scheme: dark;
-      scroll-behavior: smooth;
+      --purple: #a78bfa;
+      --border: rgba(255,255,255,.1);
     }
 
     * {
+      margin: 0;
+      padding: 0;
       box-sizing: border-box;
     }
 
+    html { scroll-behavior: smooth; }
+
     body {
-      margin: 0;
+      font-family: Inter, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      font: 16px/1.7 "DM Sans", sans-serif;
+      line-height: 1.7;
     }
 
     a {
       color: inherit;
-    }
-
-    .wrap {
-      width: min(1120px, calc(100% - 44px));
-      margin: auto;
-    }
-
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      backdrop-filter: blur(18px);
-      background: rgba(11,18,32,.82);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav-inner {
-      min-height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .brand {
-      font: 800 1rem Manrope,sans-serif;
       text-decoration: none;
     }
 
-    .brand span {
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    header {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
       color: var(--accent);
     }
 
     .nav-links {
       display: flex;
-      gap: 26px;
+      gap: 24px;
+      list-style: none;
+      flex-wrap: wrap;
     }
 
-    .nav-links a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: .9rem;
-      font-weight: 600;
-    }
-
-    .nav-links a:hover {
-      color: var(--accent);
-    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--accent); }
 
     .hero {
-      padding: 92px 0 76px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-grid {
+      min-height: 75vh;
       display: grid;
-      grid-template-columns: 1.25fr .75fr;
-      gap: 60px;
+      grid-template-columns: 1.4fr 1fr;
       align-items: center;
+      gap: 50px;
+      padding: 80px 0;
     }
 
     .eyebrow {
       color: var(--accent);
-      font-size: .76rem;
-      font-weight: 800;
-      letter-spacing: .18em;
+      font-weight: 700;
+      letter-spacing: 2px;
       text-transform: uppercase;
-    }
-
-    h1,h2,h3 {
-      font-family: Manrope,sans-serif;
-      line-height: 1.15;
+      font-size: .8rem;
     }
 
     h1 {
-      font-size: clamp(2.7rem,7vw,5.3rem);
-      letter-spacing: -.065em;
-      margin: 18px 0 16px;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1.1;
+      margin: 18px 0;
     }
 
-    h1 em {
+    h1 span {
       color: var(--accent);
-      font-style: normal;
     }
 
-    .lead {
-      max-width: 660px;
+    .hero p, .section-intro {
       color: var(--muted);
-      font-size: 1.12rem;
+      max-width: 620px;
     }
 
-    .actions {
+    .buttons {
       display: flex;
+      gap: 14px;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 30px;
+      margin-top: 28px;
     }
 
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 0 20px;
-      border-radius: 999px;
+    .btn {
+      padding: 12px 22px;
+      border-radius: 8px;
       font-weight: 700;
-      text-decoration: none;
-      border: 1px solid var(--line);
-      transition: .2s ease;
-    }
-
-    .button.primary {
+      display: inline-block;
       background: var(--accent);
-      color: #06201d;
-      border-color: var(--accent);
+      color: #07121a;
     }
 
-    .button:hover {
-      transform: translateY(-2px);
+    .btn.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
     }
 
-    .portrait-shell {
-      width: min(100%,330px);
+    .profile-frame {
+      background: linear-gradient(135deg, var(--accent), var(--purple));
+      padding: 5px;
+      border-radius: 24px;
+      max-width: 350px;
       margin: auto;
-      padding: 10px;
-      border-radius: 30px;
-      background: linear-gradient(
-        145deg,
-        rgba(94,234,212,.65),
-        rgba(139,156,255,.35)
-      );
-      box-shadow: 0 25px 80px rgba(0,0,0,.35);
     }
 
-    .portrait-shell img {
+    .profile-frame img {
       width: 100%;
-      aspect-ratio: 1;
-      object-fit: cover;
       display: block;
-      border-radius: 22px;
-    }
-
-    .portrait-caption {
-      text-align: center;
-      color: var(--muted);
-      font-size: .8rem;
-      margin-top: 16px;
+      border-radius: 20px;
+      aspect-ratio: 4/5;
+      object-fit: cover;
     }
 
     section {
-      padding: 72px 0;
-      border-top: 1px solid var(--line);
+      padding: 75px 0;
     }
 
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 24px;
-      margin-bottom: 28px;
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 12px;
     }
 
-    .section-head h2 {
-      font-size: clamp(1.8rem,4vw,2.7rem);
-      letter-spacing: -.05em;
+    .section-intro {
+      margin-bottom: 35px;
     }
 
-    .section-head p {
-      max-width: 470px;
+    .about-card, .project-card, .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 25px;
+    }
+
+    .about-card p { color: var(--muted); }
+
+    .skills-grid, .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .skill-card h3, .project-card h3 {
+      margin-bottom: 10px;
+    }
+
+    .skill-card p, .project-card p {
       color: var(--muted);
     }
 
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(2,minmax(0,1fr));
-      gap: 18px;
-    }
-
-    .project {
-      background: linear-gradient(160deg,var(--surface),#0e192a);
-      border: 1px solid var(--line);
-      border-radius: 22px;
+    .project-card {
+      padding: 0;
       overflow: hidden;
-      transition: .22s ease;
+      transition: transform .25s ease, border-color .25s ease;
     }
 
-    .project:hover {
-      transform: translateY(-4px);
-      border-color: rgba(94,234,212,.45);
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
     }
 
-    .project.wide {
-      grid-column: 1/-1;
-      display: grid;
-      grid-template-columns: 1.05fr .95fr;
-    }
-
-    .project-image {
-      background: #0c1725;
-      min-height: 220px;
-      overflow: hidden;
-    }
-
-    .project-image img {
+    .project-card img {
       width: 100%;
-      height: 100%;
-      min-height: 220px;
+      height: 200px;
       object-fit: cover;
       display: block;
     }
 
-    .project-body {
-      padding: 24px;
-    }
+    .project-content { padding: 22px; }
 
-    .status {
+    .tag {
+      display: inline-block;
       color: var(--accent);
-      font-size: .72rem;
-      font-weight: 800;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-
-    .project h3 {
-      font-size: 1.35rem;
-      margin: 8px 0;
-    }
-
-    .project p,
-    .project ul {
-      color: var(--muted);
-    }
-
-    .project li {
-      margin: 5px 0;
-    }
-
-    .stack {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 18px;
-    }
-
-    .chip {
-      border: 1px solid var(--line);
-      border-radius: 999px;
+      background: rgba(94,234,212,.1);
       padding: 5px 10px;
-      color: #c6d6df;
-      font-size: .76rem;
-    }
-
-    .skill-grid {
-      display: grid;
-      grid-template-columns: repeat(4,minmax(0,1fr));
-      gap: 12px;
-    }
-
-    .skill {
-      padding: 17px;
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      background: var(--surface);
-      font-weight: 700;
-    }
-
-    .skill small {
-      display: block;
-      color: var(--muted);
-      font-weight: 400;
-    }
-
-    .learning {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .learning-card {
-      padding: 24px;
-      border: 1px solid var(--line);
       border-radius: 20px;
+      font-size: .8rem;
+      margin: 12px 5px 0 0;
+    }
+
+    .contact-card {
+      text-align: center;
       background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 40px 20px;
     }
 
-    .learning-card p {
+    .contact-card p {
       color: var(--muted);
-    }
-
-    .contact {
-      background: linear-gradient(
-        135deg,
-        rgba(94,234,212,.10),
-        rgba(139,156,255,.09)
-      );
-      border: 1px solid var(--line);
-      border-radius: 26px;
-      padding: 34px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .contact p {
-      color: var(--muted);
-      max-width: 570px;
+      margin: 12px auto 24px;
     }
 
     footer {
-      padding: 28px 0 40px;
+      text-align: center;
+      padding: 25px;
       color: var(--muted);
-      font-size: .85rem;
-      display: flex;
-      justify-content: space-between;
+      border-top: 1px solid var(--border);
     }
 
-    @media(max-width:780px) {
-      .hero-grid,
-      .learning {
-        grid-template-columns: 1fr;
-      }
-
-      .project-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .project.wide {
-        grid-column: auto;
-        display: flex;
-        flex-direction: column;
-      }
-
-      .skill-grid {
-        grid-template-columns: repeat(2,1fr);
-      }
-
-      .section-head {
-        display: block;
-      }
-
-      .contact {
-        display: block;
-      }
-    }
-
-    @media(max-width:520px) {
-      .wrap {
-        width: calc(100% - 32px);
-      }
-
-      .nav-links {
-        gap: 13px;
-      }
-
-      .nav-links a {
-        font-size: .78rem;
-      }
-
-      h1 {
-        font-size: 2.75rem;
-      }
-
-      section {
-        padding: 55px 0;
-      }
-
-      footer {
-        display: block;
-      }
-    }
-
-    @media(prefers-reduced-motion:reduce) {
-      *,*:before,*:after {
-        scroll-behavior: auto !important;
-        transition: none !important;
-      }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero p { margin: auto; }
+      .buttons { justify-content: center; }
+      .skills-grid, .projects-grid { grid-template-columns: 1fr; }
+      .profile-frame { max-width: 280px; }
+      nav { justify-content: center; }
+      .nav-links { justify-content: center; }
     }
   </style>
 </head>
 
 <body>
 
-  <nav class="nav" aria-label="Main navigation">
-    <div class="wrap nav-inner">
-      <a class="brand" href="#">CELEBRATE<span>.</span></a>
-
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </div>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">Celebrate.</a>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
     </div>
-  </nav>
+  </header>
 
   <main>
+    <section class="container hero">
+      <div>
+        <div class="eyebrow">AI Engineering Student & Developer</div>
+        <h1>Building useful technology with <span>intelligence.</span></h1>
+        <p>
+          Hello, I'm Celebrate Owulo. I am an aspiring AI engineer and
+          software developer passionate about Python, intelligent systems,
+          and building practical solutions to real-world problems.
+        </p>
 
-    <header class="hero" id="about">
-      <div class="wrap hero-grid">
-
-        <div>
-          <div class="eyebrow">
-            AI Engineering · Backend Development
-          </div>
-
-          <h1>
-            Building useful things with
-            <em>code & curiosity.</em>
-          </h1>
-
-          <p class="lead">
-            I’m Celebrate Owulo, an AI Engineering student in Nigeria.
-            I’m learning to build dependable software through small,
-            tested components — from backend tools to practical AI systems.
-            I care about clear engineering, thoughtful design,
-            and explaining how things work.
-          </p>
-
-          <div class="actions">
-            <a class="button primary" href="#projects">
-              Explore my projects
-            </a>
-
-            <a class="button"
-               href="https://github.com/celebrate22"
-               target="_blank"
-               rel="noopener noreferrer">
-              View GitHub ↗
-            </a>
-          </div>
+        <div class="buttons">
+          <a class="btn" href="#projects">Explore My Projects</a>
+          <a class="btn secondary" href="#contact">Get In Touch</a>
         </div>
-
-        <div>
-          <div class="portrait-shell">
-            <img
-              src="assets/celebrate-portrait.jpg"
-              alt="Portrait of Celebrate Owulo">
-          </div>
-
-          <div class="portrait-caption">
-            Curious mind. Practical builder. Always learning.
-          </div>
-        </div>
-
       </div>
-    </header>
 
-    <section id="projects">
-      <div class="wrap">
+      <div class="profile-frame">
+        <img src="images/profile.jpg"
+             alt="Portrait of Celebrate Owulo">
+      </div>
+    </section>
 
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">Selected work</div>
-            <h2>Projects in progress & shipped</h2>
-          </div>
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <p class="section-intro">A little about my journey and interests.</p>
 
+        <div class="about-card">
           <p>
-            A few examples of how I approach software:
-            break a problem into clear pieces, validate inputs,
-            test behavior, and make the result useful.
+            I am an AI Engineering student who enjoys turning ideas into
+            working software. My interests include artificial intelligence,
+            backend development, developer tools, and problem-solving.
+            I continuously learn, experiment, and build projects that help
+            me strengthen my engineering skills.
           </p>
-        </div>
-
-        <div class="project-grid">
-
-          <article class="project wide">
-            <div class="project-image">
-              <img src="assets/ask-repo.jpg"
-                   alt="Ask Your Repo project presentation">
-            </div>
-
-            <div class="project-body">
-              <div class="status">
-                In progress · Python · pytest · BM25
-              </div>
-
-              <h3>Ask Your Repo</h3>
-
-              <p>
-                A codebase question-answering tool designed to retrieve
-                relevant source code and ground answers in exact file
-                and line references.
-              </p>
-
-              <ul>
-                <li>AST-based function extraction</li>
-                <li>Repository walking and file handling</li>
-                <li>Code chunking and BM25 keyword retrieval</li>
-                <li>Automated component tests with pytest</li>
-              </ul>
-
-              <div class="stack">
-                <span class="chip">Python</span>
-                <span class="chip">pytest</span>
-                <span class="chip">BM25</span>
-                <span class="chip">AST</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project">
-            <div class="project-image">
-              <img src="assets/campusflow.jpg"
-                   alt="CampusFlow project presentation">
-            </div>
-
-            <div class="project-body">
-              <div class="status">Python · Unit tests</div>
-              <h3>CampusFlow</h3>
-
-              <p>
-                An IT helpdesk ticket system organized into ticket
-                management, storage, workflow, and reporting modules.
-              </p>
-
-              <ul>
-                <li>Validated ticket categories and titles</li>
-                <li>Ticket IDs and status tracking</li>
-                <li>Assignment and workflow updates</li>
-                <li>Reports and validated JSON loading</li>
-              </ul>
-
-              <div class="stack">
-                <span class="chip">Python</span>
-                <span class="chip">JSON</span>
-                <span class="chip">Unit testing</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project">
-            <div class="project-image">
-              <img src="assets/ai-lab.jpg"
-                   alt="AI Lab Starter project presentation">
-            </div>
-
-            <div class="project-body">
-              <div class="status">
-                Completed · Python · Docker · Make
-              </div>
-
-              <h3>ai-lab-starter</h3>
-
-              <p>
-                A reproducible AI lab template with environment checks,
-                benchmarks, configuration, logging, tests, and notebooks.
-              </p>
-
-              <ul>
-                <li>Structured project layout</li>
-                <li>Dockerfile and Makefile</li>
-                <li>Testing and notebook support</li>
-              </ul>
-
-              <div class="stack">
-                <span class="chip">Python</span>
-                <span class="chip">Docker</span>
-                <span class="chip">Make</span>
-              </div>
-            </div>
-          </article>
-
         </div>
       </div>
     </section>
 
     <section id="skills">
-      <div class="wrap">
+      <div class="container">
+        <h2 class="section-title">Technical Skills</h2>
+        <p class="section-intro">Technologies I use and continue to explore.</p>
 
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">Tools & technologies</div>
-            <h2>What I work with</h2>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Programming</h3>
+            <p>Python, Go, programming fundamentals and problem-solving.</p>
+          </div>
+
+          <div class="skill-card">
+            <h3>Development Tools</h3>
+            <p>Git, GitHub, Docker, pytest and command-line workflows.</p>
+          </div>
+
+          <div class="skill-card">
+            <h3>Engineering</h3>
+            <p>REST APIs, databases, backend development and system design.</p>
           </div>
         </div>
-
-        <div class="skill-grid">
-          <div class="skill">Python<small>Project development</small></div>
-          <div class="skill">Go<small>Learning & practice</small></div>
-          <div class="skill">pytest<small>Automated testing</small></div>
-          <div class="skill">Git & GitHub<small>Version control</small></div>
-          <div class="skill">Docker<small>Learning</small></div>
-          <div class="skill">REST APIs<small>Learning</small></div>
-          <div class="skill">Databases<small>Learning</small></div>
-          <div class="skill">System design<small>Learning</small></div>
-        </div>
-
       </div>
     </section>
 
-    <section id="learning">
-      <div class="wrap">
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-intro">
+          A selection of projects demonstrating my learning and development.
+        </p>
 
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">Next steps</div>
-            <h2>Currently learning</h2>
-          </div>
-        </div>
+        <div class="projects-grid">
 
-        <div class="learning">
+          <article class="project-card">
+            <img src="images/ask-your-repo.png"
+                 alt="Ask Your Repo project preview">
+            <div class="project-content">
+              <h3>Ask Your Repo</h3>
+              <p>
+                A repository question-answering tool designed to help
+                developers understand codebases with file and line citations.
+              </p>
+              <span class="tag">Python</span>
+              <span class="tag">BM25</span>
+              <span class="tag">pytest</span>
+              <p style="margin-top:18px;">
+                <a href="https://github.com/celebrate22"
+                   target="_blank" rel="noopener noreferrer">
+                  View on GitHub →
+                </a>
+              </p>
+            </div>
+          </article>
 
-          <div class="learning-card">
-            <h3>Backend foundations</h3>
-            <p>
-              FastAPI, REST API design, databases,
-              and deploying maintainable services.
-            </p>
-          </div>
+          <article class="project-card">
+            <img src="images/campusflow.png"
+                 alt="CampusFlow project preview">
+            <div class="project-content">
+              <h3>CampusFlow</h3>
+              <p>
+                A Python-based IT helpdesk ticket management system
+                designed to organize and manage support requests.
+              </p>
+              <span class="tag">Python</span>
+              <span class="tag">Backend</span>
+              <p style="margin-top:18px;">
+                <a href="https://github.com/celebrate22"
+                   target="_blank" rel="noopener noreferrer">
+                  View on GitHub →
+                </a>
+              </p>
+            </div>
+          </article>
 
-          <div class="learning-card">
-            <h3>Practical AI engineering</h3>
-            <p>
-              Embeddings, retrieval workflows, evaluation,
-              and system design for useful AI products.
-            </p>
-          </div>
+          <article class="project-card">
+            <img src="images/ai-lab-starter.png"
+                 alt="AI Lab Starter project preview">
+            <div class="project-content">
+              <h3>AI Lab Starter</h3>
+              <p>
+                A starter environment for AI experiments with reusable
+                development tools and a structured project setup.
+              </p>
+              <span class="tag">Python</span>
+              <span class="tag">Docker</span>
+              <span class="tag">Make</span>
+              <p style="margin-top:18px;">
+                <a href="https://github.com/celebrate22"
+                   target="_blank" rel="noopener noreferrer">
+                  View on GitHub →
+                </a>
+              </p>
+            </div>
+          </article>
 
         </div>
       </div>
     </section>
 
     <section id="contact">
-      <div class="wrap">
-
-        <div class="contact">
-          <div>
-            <div class="eyebrow">Let’s connect</div>
-
-            <h2>Good ideas start with a conversation.</h2>
-
-            <p>
-              I’m interested in learning opportunities and early-career
-              experiences in AI engineering and backend development.
-              Explore my work on GitHub.
-            </p>
-          </div>
-
-          <a class="button primary"
+      <div class="container">
+        <div class="contact-card">
+          <h2 class="section-title">Let's Connect</h2>
+          <p>
+            Interested in technology, AI, or collaborating on a project?
+            Feel free to explore my GitHub profile.
+          </p>
+          <a class="btn"
              href="https://github.com/celebrate22"
-             target="_blank"
-             rel="noopener noreferrer">
-            Connect on GitHub ↗
+             target="_blank" rel="noopener noreferrer">
+            Visit My GitHub
           </a>
         </div>
-
       </div>
     </section>
-
   </main>
 
-  <footer class="wrap">
-    <span>© Celebrate Owulo</span>
-    <span>Designed with care · Built for the web</span>
+  <footer>
+    <p>© 2026 Celebrate Owulo. Built with curiosity and code.</p>
   </footer>
 
 </body>
